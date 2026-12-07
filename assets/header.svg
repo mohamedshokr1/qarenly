@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 190" width="1000" height="190" role="img" aria-label="Qarenly - قارن لي">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#111c2e"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#34d399" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="190" rx="18" fill="url(#bg)"/>
+
+  <!-- baseline that draws itself -->
+  <line x1="60" y1="150" x2="940" y2="150" stroke="url(#line)" stroke-width="1.5"
+        stroke-dasharray="880" stroke-dashoffset="880">
+    <animate attributeName="stroke-dashoffset" from="880" to="0" dur="1.6s" begin="0.2s" fill="freeze"/>
+  </line>
+
+  <!-- project name -->
+  <g opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.8s" begin="0.35s" fill="freeze"/>
+    <text x="60" y="86" font-family="'Segoe UI',system-ui,-apple-system,sans-serif"
+          font-size="52" font-weight="700" fill="#f8fafc" letter-spacing="-1">Qarenly</text>
+    <text x="60" y="122" font-family="'Segoe UI',Tahoma,system-ui,sans-serif"
+          font-size="22" fill="#34d399">قارن-لي</text>
+  </g>
+
+  <!-- what it does -->
+  <g opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.9s" begin="0.9s" fill="freeze"/>
+    <text x="940" y="86" text-anchor="end" font-family="'Segoe UI',system-ui,-apple-system,sans-serif"
+          font-size="17" fill="#94a3b8">Prices from Egyptian stores, side by side</text>
+    <text x="940" y="118" text-anchor="end" font-family="'Segoe UI',Tahoma,system-ui,sans-serif"
+          font-size="15" fill="#64748b">أمازون مصر · نون · جوميا</text>
+  </g>
+
+  <!-- three small bars that grow, one per store -->
+  <g fill="#34d399" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.6s" begin="1.3s" fill="freeze"/>
+    <rect x="60" y="136" width="0" height="4" rx="2">
+      <animate attributeName="width" from="0" to="54" dur="0.5s" begin="1.35s" fill="freeze"/>
+    </rect>
+    <rect x="122" y="136" width="0" height="4" rx="2" opacity="0.55">
+      <animate attributeName="width" from="0" to="54" dur="0.5s" begin="1.5s" fill="freeze"/>
+    </rect>
+    <rect x="184" y="136" width="0" height="4" rx="2" opacity="0.3">
+      <animate attributeName="width" from="0" to="54" dur="0.5s" begin="1.65s" fill="freeze"/>
+    </rect>
+  </g>
+</svg>

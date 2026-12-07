@@ -7,7 +7,7 @@ const BASE = 'https://www.jumia.com.eg';
 // under 200 requests/minute). Note: their robots.txt also disallows `*/catalog/` and
 // `/*q=`, so this provider is only switched on when the project owner says so.
 export const BOT_UA =
-  'QarenlyBot/0.1 (+https://github.com/mohamedshokr1/qarenly; contact: mohamedshokr1@users.noreply.github.com)';
+  'QarenlyBot/0.1 (+https://github.com/mohamedshokr1/qarenly; contact: mo.shokr2007@gmail.com)';
 
 export function searchUrl(query) {
   return `${BASE}/catalog/?q=${encodeURIComponent(query)}`;
