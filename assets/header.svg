@@ -14,7 +14,7 @@
   <rect x="0" y="0" width="1000" height="190" rx="18" fill="url(#bg)"/>
 
   <!-- baseline that draws itself -->
-  <line x1="60" y1="150" x2="940" y2="150" stroke="url(#line)" stroke-width="1.5"
+  <line x1="60" y1="150" x2="940" y2="150" stroke="url(#line)" stroke-width="2"
         stroke-dasharray="880" stroke-dashoffset="880">
     <animate attributeName="stroke-dashoffset" from="880" to="0" dur="1.6s" begin="0.2s" fill="freeze"/>
   </line>
@@ -37,17 +37,17 @@
           font-size="15" fill="#64748b">أمازون مصر · نون · جوميا</text>
   </g>
 
-  <!-- three small bars that grow, one per store -->
+  <!-- three price bars that grow, one per store -->
   <g fill="#34d399" opacity="0">
     <animate attributeName="opacity" from="0" to="1" dur="0.6s" begin="1.3s" fill="freeze"/>
-    <rect x="60" y="136" width="0" height="4" rx="2">
-      <animate attributeName="width" from="0" to="54" dur="0.5s" begin="1.35s" fill="freeze"/>
+    <rect x="838" y="134" width="0" height="3" rx="1.5">
+      <animate attributeName="width" from="0" to="102" dur="0.45s" begin="1.35s" fill="freeze"/>
     </rect>
-    <rect x="122" y="136" width="0" height="4" rx="2" opacity="0.55">
-      <animate attributeName="width" from="0" to="54" dur="0.5s" begin="1.5s" fill="freeze"/>
+    <rect x="838" y="141" width="0" height="3" rx="1.5" opacity="0.55">
+      <animate attributeName="width" from="0" to="74" dur="0.45s" begin="1.5s" fill="freeze"/>
     </rect>
-    <rect x="184" y="136" width="0" height="4" rx="2" opacity="0.3">
-      <animate attributeName="width" from="0" to="54" dur="0.5s" begin="1.65s" fill="freeze"/>
+    <rect x="838" y="148" width="0" height="3" rx="1.5" opacity="0.3">
+      <animate attributeName="width" from="0" to="48" dur="0.45s" begin="1.65s" fill="freeze"/>
     </rect>
   </g>
 </svg>
