@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0b0f14" />
+<title>قارن-لي — قارن أسعار أمازون ونون وجوميا</title>
+<meta name="description" content="اكتب اسم المنتج وشوف سعره في أمازون مصر ونون وجوميا جنب بعض، والأرخص باين." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>" />
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">ق</span>
+    <div>
+      <h1>قارن-لي</h1>
+      <p class="tag">سعر واحد… على كل المتاجر</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <form id="search-form" class="search" autocomplete="off">
+    <input id="q" name="q" type="search" inputmode="search" enterkeyhint="search"
+           placeholder="اكتب اسم المنتج… مثال: آيفون 15" aria-label="اسم المنتج" />
+    <button type="submit" aria-label="ابحث">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+  </form>
+
+  <div class="chips" id="chips">
+    <button type="button" data-q="ايفون 15">ايفون 15</button>
+    <button type="button" data-q="سماعات بلوتوث">سماعات بلوتوث</button>
+    <button type="button" data-q="باور بانك">باور بانك</button>
+    <button type="button" data-q="لابتوب">لابتوب</button>
+  </div>
+
+  <section id="summary" class="summary" hidden></section>
+  <section id="stores" class="stores" aria-live="polite"></section>
+</main>
+
+<footer class="foot">
+  <p>الأسعار بتتقرأ لحظة البحث من صفحات المتاجر، وممكن تتغير في أي وقت. تأكد من السعر النهائي على صفحة المتجر قبل الشراء.</p>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>

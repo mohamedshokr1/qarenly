@@ -1,0 +1,135 @@
+const form = document.getElementById('search-form');
+const input = document.getElementById('q');
+const storesEl = document.getElementById('stores');
+const summaryEl = document.getElementById('summary');
+const chipsEl = document.getElementById('chips');
+
+const STORE_LABEL = { amazon: 'Amazon.eg', noon: 'نون', jumia: 'جوميا' };
+
+const fmt = (n) => new Intl.NumberFormat('ar-EG', { maximumFractionDigits: 0 }).format(n) + ' ج.م';
+
+const esc = (s) =>
+  String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const short = (s, n = 46) => (s.length > n ? s.slice(0, n).trimEnd() + '…' : s);
+
+function skeleton() {
+  storesEl.innerHTML = ['', ''].map(() => `
+    <article class="store">
+      <div class="skeleton">
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      </div>
+    </article>`).join('');
+}
+
+function itemHtml(item, isBest) {
+  const img = item.image
+    ? `<img src="${esc(item.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`
+    : `<img alt="" style="visibility:hidden">`;
+  return `
+    <a class="item${isBest ? ' cheapest' : ''}" href="${esc(item.url)}" target="_blank" rel="noopener nofollow">
+      ${img}
+      <div class="info">
+        <div class="title">${esc(item.title)}</div>
+        <div class="price">${fmt(item.price)}${isBest ? ' <small>الأرخص</small>' : ''}</div>
+      </div>
+    </a>`;
+}
+
+function storeHtml(store, compare) {
+  const hasItems = store.status === 'ok' && store.items && store.items.length;
+  const head = `
+    <header class="store-head">
+      <span class="badge ${store.id}">${STORE_LABEL[store.id] || store.id}</span>
+      ${hasItems ? `<span class="meta">${store.items.length} نتيجة</span>` : ''}
+    </header>`;
+
+  if (!hasItems) {
+    const reason =
+      store.status === 'blocked'
+        ? 'المتجر بيمنع القراءة الآلية لأسعاره، فمش بنقدر نسحب السعر من هنا.'
+        : 'مفيش نتائج ظاهرة للمنتج ده على المتجر.';
+    return `
+      <article class="store">
+        ${head}
+        <div class="blocked">
+          <p>${reason}</p>
+          <a class="btn-out" href="${esc(store.searchUrl)}" target="_blank" rel="noopener nofollow">
+            ابحث «${esc(store.query || '')}» على ${STORE_LABEL[store.id] || store.id} ↗
+          </a>
+        </div>
+      </article>`;
+  }
+
+  return `
+    <article class="store">
+      ${head}
+      ${store.items.slice(0, 5).map((it) => itemHtml(it, compare && compare.url === it.url)).join('')}
+    </article>`;
+}
+
+function render(data) {
+  const stores = [...data.stores].sort((a, b) => {
+    const av = a.status === 'ok' && a.items?.length ? 0 : 1;
+    const bv = b.status === 'ok' && b.items?.length ? 0 : 1;
+    if (av !== bv) return av - bv;
+    return (a.items?.[0]?.price ?? Infinity) - (b.items?.[0]?.price ?? Infinity);
+  });
+
+  if (data.compare) {
+    summaryEl.hidden = false;
+    summaryEl.innerHTML = `
+      <div class="label">الأرخص بين المتاجر</div>
+      <div class="value">${fmt(data.compare.price)}
+        <small>— ${STORE_LABEL[data.compare.store] || data.compare.store}</small>
+      </div>
+      <div class="sub">${esc(short(data.compare.title))}</div>`;
+  } else {
+    summaryEl.hidden = true;
+    summaryEl.innerHTML = '';
+  }
+
+  storesEl.innerHTML = stores.map((s) => storeHtml(s, data.compare)).join('');
+}
+
+async function run(query) {
+  const q = (query ?? input.value).trim();
+  if (!q) return;
+  input.value = q;
+
+  const url = new URL(location.href);
+  url.searchParams.set('q', q);
+  history.replaceState(null, '', url);
+
+  skeleton();
+  summaryEl.hidden = true;
+  form.querySelector('button').disabled = true;
+
+  try {
+    const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'search failed');
+    render(data);
+  } catch {
+    storesEl.innerHTML = `
+      <article class="store">
+        <div class="blocked"><p>حصلت مشكلة في البحث. جرّب تاني بعد لحظة.</p></div>
+      </article>`;
+  } finally {
+    form.querySelector('button').disabled = false;
+  }
+}
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  input.blur();
+  run();
+});
+
+chipsEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-q]');
+  if (btn) run(btn.dataset.q);
+});
+
+const initial = new URL(location.href).searchParams.get('q');
+if (initial) run(initial);

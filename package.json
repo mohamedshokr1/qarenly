@@ -1,0 +1,11 @@
+{
+  "name": "qarenly",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Arabic price comparison for Amazon.eg, noon and Jumia",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "deploy": "bash scripts/deploy.sh"
+  }
+}
