@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>قارن-لي — فخم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08080a; --panel:#111114; --panel-2:#16161b;
+    --ink:#f3efe6; --muted:#8d8a83; --gold:#e3bd7c; --gold-dim:#8a7145;
+    --line:rgba(227,189,124,.16);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Almarai","Segoe UI",sans-serif;
+    padding:0 16px calc(26px + env(safe-area-inset-bottom));
+    background-image:
+      radial-gradient(120% 60% at 50% -10%, rgba(227,189,124,.16), transparent 62%),
+      radial-gradient(60% 40% at 100% 110%, rgba(227,189,124,.06), transparent 70%);
+    background-repeat:no-repeat;
+  }
+  header{padding:20px 2px 12px;display:flex;align-items:flex-end;justify-content:space-between}
+  .brand{font-size:19px;font-weight:800;letter-spacing:.4px}
+  .brand em{color:var(--gold);font-style:normal}
+  .tag{font-size:11px;color:var(--gold-dim);letter-spacing:.6px}
+
+  form{position:sticky;top:0;z-index:9;padding:8px 0 12px;background:linear-gradient(var(--bg) 76%,transparent)}
+  .field{
+    display:flex;align-items:center;gap:8px;background:var(--panel);
+    border:1px solid var(--line);border-radius:16px;padding:5px 6px 5px 16px;
+    box-shadow:0 18px 40px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .field:focus-within{border-color:rgba(227,189,124,.5)}
+  .field input{
+    flex:1;border:0;outline:none;background:transparent;color:var(--ink);
+    font-family:inherit;font-size:16px;padding:15px 0;
+  }
+  .field input::placeholder{color:#6d6a64}
+  .field button{
+    flex:0 0 50px;height:50px;border:0;border-radius:12px;
+    background:linear-gradient(160deg,#f0d29a,#c99f57);color:#1a1408;
+    display:grid;place-items:center;cursor:pointer;
+  }
+  .field button:active{transform:scale(.97)}
+
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 16px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chips button{
+    flex:0 0 auto;background:transparent;border:1px solid rgba(255,255,255,.10);
+    color:#a9a49b;font-family:inherit;font-size:12.5px;padding:9px 15px;border-radius:999px;
+  }
+
+  .meta{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 12px}
+  .meta b{font-size:12px;font-weight:700;letter-spacing:1.4px;color:var(--gold-dim);text-transform:uppercase}
+  .meta i{font-size:11.5px;color:#6d6a64;font-style:normal}
+
+  .results{display:grid;gap:16px}
+  .card{
+    display:block;text-decoration:none;color:inherit;
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid rgba(255,255,255,.06);border-radius:24px;overflow:hidden;
+    box-shadow:0 22px 50px rgba(0,0,0,.55);
+  }
+  .thumb{
+    height:210px;position:relative;overflow:hidden;
+    background:radial-gradient(70% 70% at 50% 30%, #23232b, #131318 75%);
+  }
+  .thumb img{position:absolute;inset:18px;margin:auto;max-width:calc(100% - 36px);max-height:calc(100% - 36px);width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(0,0,0,.6))}
+  .info{padding:16px 18px 20px}
+  .store{font-size:10.5px;letter-spacing:2px;color:var(--gold-dim);font-weight:700;text-transform:uppercase}
+  .name{
+    margin:8px 0 14px;font-size:14px;line-height:1.6;color:#cfcac1;font-weight:400;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:44px;
+  }
+  .price{display:flex;align-items:baseline;gap:8px}
+  .amount{
+    font-size:36px;font-weight:800;color:var(--gold);letter-spacing:-.5px;
+    font-variant-numeric:tabular-nums;
+  }
+  .cur{font-size:13px;font-weight:700;color:var(--gold-dim)}
+
+  .card--blocked{padding:18px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.07);box-shadow:none}
+  .card--blocked .store{color:#6d6a64}
+  .why{margin:10px 0 14px;font-size:12.5px;line-height:1.7;color:#8d8a83}
+  .out{
+    display:inline-block;padding:10px 16px;border-radius:11px;text-decoration:none;
+    border:1px solid rgba(227,189,124,.35);color:var(--gold);font-size:12.5px;font-weight:700;
+  }
+  .loading{color:#6d6a64;font-size:13px;padding:20px 4px}
+  footer{margin-top:22px;font-size:10.5px;line-height:1.8;color:#5d5a55}
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand">قارن<em>·</em>لي</div>
+    <div class="tag">أفضل سعر</div>
+  </header>
+
+  <form id="search" autocomplete="off">
+    <div class="field">
+      <input id="q" type="search" inputmode="search" placeholder="دوّر على منتج…" aria-label="اسم المنتج" />
+      <button type="submit" aria-label="ابحث">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      </button>
+    </div>
+  </form>
+
+  <div class="chips">
+    <button data-q="ايفون 15">ايفون 15</button>
+    <button data-q="سماعات بلوتوث">سماعات بلوتوث</button>
+    <button data-q="باور بانك">باور بانك</button>
+    <button data-q="ساعة ذكية">ساعة ذكية</button>
+  </div>
+
+  <div class="meta"><b>النتايج</b><i id="count"></i></div>
+  <section class="results" id="results"></section>
+
+  <footer>الأسعار بتتقرأ لحظة البحث من صفحات المتاجر وممكن تتغير. السعر النهائي على صفحة المتجر.</footer>
+  <script src="/designs/design.js"></script>
+</body>
+</html>

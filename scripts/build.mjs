@@ -1,7 +1,7 @@
 // Builds the deployable worker bundle into dist/.
 // Static files in public/ are inlined as an assets map so the worker can serve
 // the whole site without a separate static host.
-import { readFile, writeFile, mkdir, cp, rm } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, cp, rm, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,25 +20,38 @@ const TYPES = {
 };
 
 const raw = {};
-for (const name of ['index.html', 'styles.css', 'app.js']) {
-  raw[name] = await readFile(join(root, 'public', name), 'utf8');
-}
+const walk = async (dir) => {
+  const out = [];
+  for (const entry of await readdir(join(root, 'public', dir), { withFileTypes: true })) {
+    const rel = dir ? `${dir}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) out.push(...(await walk(rel)));
+    else out.push(rel);
+  }
+  return out;
+};
 
-// Cache-busting build id: the page asks for /app.js?v=<id> so a deploy lands
+const files = (await walk('')).sort();
+for (const rel of files) raw[rel] = await readFile(join(root, 'public', rel), 'utf8');
+
+// Cache-busting build id: pages ask for /app.js?v=<id> so a deploy lands
 // immediately instead of waiting for browsers to revalidate.
 const buildId = createHash('sha256')
-  .update(raw['styles.css'] + raw['app.js'])
+  .update(files.map((f) => raw[f]).join('\n'))
   .digest('hex')
   .slice(0, 8);
 
-raw['index.html'] = raw['index.html']
-  .replace('/styles.css', `/styles.css?v=${buildId}`)
-  .replace('/app.js', `/app.js?v=${buildId}`);
+for (const rel of files) {
+  if (!rel.endsWith('.html')) continue;
+  raw[rel] = raw[rel]
+    .replace('href="/styles.css"', `href="/styles.css?v=${buildId}"`)
+    .replace('src="/app.js"', `src="/app.js?v=${buildId}"`)
+    .replace('src="/designs/design.js"', `src="/designs/design.js?v=${buildId}"`);
+}
 
 const assets = {};
-for (const name of ['index.html', 'styles.css', 'app.js']) {
-  const ext = name.slice(name.lastIndexOf('.'));
-  assets[`/${name}`] = { type: TYPES[ext] || 'application/octet-stream', body: raw[name] };
+for (const rel of files) {
+  const ext = rel.slice(rel.lastIndexOf('.'));
+  assets[`/${rel}`] = { type: TYPES[ext] || 'application/octet-stream', body: raw[rel] };
 }
 
 await rm(dist, { recursive: true, force: true });

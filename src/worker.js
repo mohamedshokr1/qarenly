@@ -95,8 +95,10 @@ async function handleHealth(url) {
   });
 }
 
+const ALIASES = { '/a': '/designs/a.html', '/b': '/designs/b.html', '/c': '/designs/c.html' };
+
 function serveAsset(pathname) {
-  const path = pathname === '/' ? '/index.html' : pathname;
+  const path = ALIASES[pathname] || (pathname === '/' ? '/index.html' : pathname);
   const asset = ASSETS[path];
   if (!asset) return null;
   return new Response(asset.body, {
