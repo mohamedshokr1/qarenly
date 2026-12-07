@@ -1,0 +1,26 @@
+{
+  "result": {
+    "created_on": "2026-12-07T21:30:55.176869Z",
+    "modified_on": "2026-12-07T21:35:20.7758Z",
+    "id": "qarenly",
+    "tag": "81ad0911a4d24a85a18239b17c5d5bbd",
+    "entry_point": "worker.js",
+    "tags": null,
+    "deployment_id": "416f697a859d4dcfac35bfcc35b63b94",
+    "tail_consumers": null,
+    "logpush": false,
+    "has_assets": false,
+    "has_modules": true,
+    "etag": "023aff70acbfbac447822720ef814c01004ce11f754e9643e7ce985e566fc27b",
+    "handlers": [
+      "fetch"
+    ],
+    "last_deployed_from": "api",
+    "compatibility_date": "2026-01-01",
+    "usage_model": "standard",
+    "startup_time_ms": 0
+  },
+  "success": true,
+  "errors": [],
+  "messages": []
+}
