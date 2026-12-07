@@ -37,17 +37,4 @@
           font-size="15" fill="#64748b">أمازون مصر · نون · جوميا</text>
   </g>
 
-  <!-- three price bars that grow, one per store -->
-  <g fill="#34d399" opacity="0">
-    <animate attributeName="opacity" from="0" to="1" dur="0.6s" begin="1.3s" fill="freeze"/>
-    <rect x="838" y="134" width="0" height="3" rx="1.5">
-      <animate attributeName="width" from="0" to="102" dur="0.45s" begin="1.35s" fill="freeze"/>
-    </rect>
-    <rect x="838" y="141" width="0" height="3" rx="1.5" opacity="0.55">
-      <animate attributeName="width" from="0" to="74" dur="0.45s" begin="1.5s" fill="freeze"/>
-    </rect>
-    <rect x="838" y="148" width="0" height="3" rx="1.5" opacity="0.3">
-      <animate attributeName="width" from="0" to="48" dur="0.45s" begin="1.65s" fill="freeze"/>
-    </rect>
-  </g>
 </svg>
