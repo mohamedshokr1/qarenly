@@ -15,7 +15,7 @@ A small price comparison site for Egyptian stores: type a product name and see i
 | المتجر | الحالة | التفاصيل |
 | --- | --- | --- |
 | Amazon.eg | ✅ شغال | بنقرا صفحة نتائج البحث ونسحب الاسم والسعر واللينك والصورة |
-| Jumia | ⛔ محجوب | السيرفر بيرجّع تحدي Cloudflare (`Just a moment...`) لأي طلب آلي |
+| Jumia | 🟡 جاهز ومتقفّل | بتحجب أي UA مزوّر، وبترد عادي على بوت معرّف بنفسه. البروفايدر متبني ومتجرّب (١٢ نتيجة/بحث)، بس robots.txt بتاعهم فيه `Disallow: */catalog/` و`Disallow: /*q=`، فهو متقفّل لحد ما صاحب المشروع يقرر. للتشغيل: `JUMIA_LIVE = true` في `src/worker.js` |
 | noon | ⛔ محجوب | السيرفر بيرجّع خطأ 520 (رفض من الـ edge) لأي طلب آلي |
 
 الموقع بيعرض الحالة الحقيقية لكل متجر، ولو المتجر محجوب بيظهر زر يفتح البحث بتاعه على المتجر نفسه بدل ما يعرض سعر مش متأكد منه.
@@ -36,6 +36,10 @@ node scripts/build.mjs          # يبني dist/ ويضمّن ملفات public 
 CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... bash scripts/deploy.sh
 ```
 
+### التصميمات
+
+تلات اتجاهات تحت بعض للتجربة: `/a` نضيف فاتح (Tajawal)، `/b` غامق فخم (Almarai)، `/c` جريء ملوّن (Cairo). الصفحة الرئيسية `/` لسه التصميم الأول.
+
 ### الخطوة الجاية
 
 - نون وجوميا: محتاجين طريق مسموح رسميًا (Affiliate/Partner API) أو خدمة قراءة مدفوعة، لأن الحجب من عندهم مش من عندنا.
@@ -50,7 +54,7 @@ CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... bash scripts/deploy.sh
 | Store | Status | Details |
 | --- | --- | --- |
 | Amazon.eg | ✅ live | Search results page is parsed for title, price, link and image |
-| Jumia | ⛔ blocked | Returns a Cloudflare bot challenge (`Just a moment...`) to any automated request |
+| Jumia | 🟡 built, off | Blocks any spoofed UA, but answers an honestly identified bot. The provider is written and tested (12 results per search); their robots.txt disallows `*/catalog/` and `/*q=`, so it ships disabled until the owner decides. To turn it on: `JUMIA_LIVE = true` in `src/worker.js` |
 | noon | ⛔ blocked | Returns a 520 edge error to any automated request |
 
 The site shows the real state of each store. When a store is blocked it offers a button that opens that store's own search instead of showing an unverified price.
@@ -70,6 +74,10 @@ The site shows the real state of each store. When a store is blocked it offers a
 node scripts/build.mjs
 CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... bash scripts/deploy.sh
 ```
+
+### Design directions
+
+Three prototypes live side by side: `/a` light and clean (Tajawal), `/b` dark and premium (Almarai), `/c` bold and colourful (Cairo). `/` still serves the first version.
 
 ### Next steps
 

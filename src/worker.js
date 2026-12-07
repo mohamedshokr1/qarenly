@@ -1,9 +1,29 @@
 import { ASSETS } from './assets.js';
 import { searchAmazon } from './providers/amazon.js';
-import { searchJumia } from './providers/jumia.js';
+import { searchJumia, searchUrl as jumiaSearchUrl } from './providers/jumia.js';
 import { searchNoon } from './providers/noon.js';
 
-const PROVIDERS = [searchAmazon, searchJumia, searchNoon];
+// Jumia answers an identified bot, but its robots.txt disallows `*/catalog/` and
+// search URLs. The provider is built and tested; it stays off until the project
+// owner decides to switch it on. Flip this to true and deploy.
+const JUMIA_LIVE = false;
+
+const disabledJumia = (query) =>
+  Promise.resolve({
+    id: 'jumia',
+    name: 'Jumia',
+    status: 'blocked',
+    reason: 'disabled',
+    searchUrl: jumiaSearchUrl(query),
+    query,
+    items: [],
+  });
+
+const PROVIDERS = [
+  { id: 'amazon', run: searchAmazon },
+  { id: 'jumia', run: JUMIA_LIVE ? searchJumia : disabledJumia },
+  { id: 'noon', run: searchNoon },
+];
 
 const CACHE_TTL_SECONDS = 600;
 const MAX_QUERY_LENGTH = 80;
@@ -53,11 +73,11 @@ async function handleSearch(url, ctx) {
   }
 
   const started = Date.now();
-  const results = await Promise.allSettled(PROVIDERS.map((fn) => fn(query)));
+  const results = await Promise.allSettled(PROVIDERS.map((p) => p.run(query)));
   const stores = results.map((r, i) =>
     r.status === 'fulfilled'
       ? r.value
-      : { id: ['amazon', 'jumia', 'noon'][i], status: 'blocked', reason: 'provider_error', items: [], query, searchUrl: '' },
+      : { id: PROVIDERS[i].id, status: 'blocked', reason: 'provider_error', items: [], query, searchUrl: '' },
   );
 
   const payload = {
@@ -68,7 +88,7 @@ async function handleSearch(url, ctx) {
   };
 
   // Only remember answers that actually carry prices, so a blocked sweep is retried next time.
-  if (payload.compare) {
+  if (payload.compare || stores.some((s) => (s.items || []).length)) {
     const cacheable = new Response(JSON.stringify(payload), {
       headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': `public, max-age=${CACHE_TTL_SECONDS}` },
     });
@@ -82,15 +102,15 @@ async function handleHealth(url) {
   const probe = url.searchParams.get('probe');
   const query = url.searchParams.get('q') || 'iphone';
   if (!probe) {
-    return json({ ok: true, providers: ['amazon', 'jumia', 'noon'] });
+    return json({ ok: true, providers: PROVIDERS.map((p) => p.id) });
   }
-  const results = await Promise.allSettled(PROVIDERS.map((fn) => fn(query)));
+  const results = await Promise.allSettled(PROVIDERS.map((p) => p.run(query)));
   return json({
     query,
     providers: results.map((r, i) =>
       r.status === 'fulfilled'
-        ? { id: ['amazon', 'jumia', 'noon'][i], status: r.value.status, reason: r.value.reason, items: (r.value.items || []).length, ms: r.value.ms }
-        : { id: ['amazon', 'jumia', 'noon'][i], status: 'error', error: String(r.reason) },
+        ? { id: PROVIDERS[i].id, status: r.value.status, reason: r.value.reason, items: (r.value.items || []).length, ms: r.value.ms }
+        : { id: PROVIDERS[i].id, status: 'error', error: String(r.reason) },
     ),
   });
 }
