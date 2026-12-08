@@ -69,13 +69,30 @@ function storeHtml(store, compare) {
 }
 
 function render(data) {
+  // A search for a phone also returns its cases and chargers. Anything priced
+  // under a tenth of the median result is treated as an accessory and hidden,
+  // and the page says how many were hidden.
+  const allPrices = data.stores
+    .flatMap((s) => (s.items || []).map((i) => i.price))
+    .filter((p) => typeof p === 'number' && p > 0)
+    .sort((a, b) => a - b);
+  const median = allPrices.length ? allPrices[Math.floor(allPrices.length / 2)] : 0;
+  const floor = median * 0.1;
+  let hiddenAccessories = 0;
+  const shown = data.stores.map((s) => {
+    if (!s.items || !s.items.length) return s;
+    const kept = s.items.filter((i) => !(typeof i.price === 'number' && i.price > 0 && i.price < floor));
+    hiddenAccessories += s.items.length - kept.length;
+    return { ...s, items: kept };
+  });
+
   // The first item is not always the cheapest one a store returned, so the
   // stores are ordered by the lowest price each one actually has.
   const minPrice = (s) => {
     const prices = (s.items || []).map((i) => i.price).filter((p) => typeof p === 'number' && p > 0);
     return prices.length ? Math.min(...prices) : Infinity;
   };
-  const stores = [...data.stores].sort((a, b) => {
+  const stores = [...shown].sort((a, b) => {
     const av = a.status === 'ok' && a.items?.length ? 0 : 1;
     const bv = b.status === 'ok' && b.items?.length ? 0 : 1;
     if (av !== bv) return av - bv;
@@ -96,12 +113,15 @@ function render(data) {
   }
 
   const answered = stores.filter((s) => s.status === 'ok' && s.items && s.items.length).length;
+  const accessoryNote = hiddenAccessories
+    ? `<p class="fewstores">شيلنا ${hiddenAccessories} نتيجة سعرها أقل من 10% من متوسط الأسعار (${fmt(Math.round(floor))} جنيه)، لأنها غالبًا إكسسوار مش المنتج نفسه.</p>`
+    : '';
   const shortNote = answered === 0
     ? '<p class="fewstores">مفيش ولا متجر رجّع نتيجة دلوقتي، فمفيش مقارنة على الصفحة دي.</p>'
     : answered === 1
       ? '<p class="fewstores">متجر واحد بس رجّع نتيجة دلوقتي، فالمقارنة ناقصة: الأرخص هنا مش معناه الأرخص في السوق.</p>'
       : '';
-  storesEl.innerHTML = shortNote + stores.map((s) => storeHtml(s, data.compare)).join('');
+  storesEl.innerHTML = shortNote + accessoryNote + stores.map((s) => storeHtml(s, data.compare)).join('');
 }
 
 async function run(query) {
