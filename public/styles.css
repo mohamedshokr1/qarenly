@@ -270,3 +270,5 @@ h1 { margin: 0; font-size: 21px; letter-spacing: -0.2px; }
   box-shadow: var(--shadow);
   z-index: 20;
 }
+
+.fewstores{margin:0 0 14px;font-size:13px;line-height:1.6;opacity:.72}

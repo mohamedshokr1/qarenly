@@ -69,11 +69,17 @@ function storeHtml(store, compare) {
 }
 
 function render(data) {
+  // The first item is not always the cheapest one a store returned, so the
+  // stores are ordered by the lowest price each one actually has.
+  const minPrice = (s) => {
+    const prices = (s.items || []).map((i) => i.price).filter((p) => typeof p === 'number' && p > 0);
+    return prices.length ? Math.min(...prices) : Infinity;
+  };
   const stores = [...data.stores].sort((a, b) => {
     const av = a.status === 'ok' && a.items?.length ? 0 : 1;
     const bv = b.status === 'ok' && b.items?.length ? 0 : 1;
     if (av !== bv) return av - bv;
-    return (a.items?.[0]?.price ?? Infinity) - (b.items?.[0]?.price ?? Infinity);
+    return minPrice(a) - minPrice(b);
   });
 
   if (data.compare) {
@@ -89,7 +95,13 @@ function render(data) {
     summaryEl.innerHTML = '';
   }
 
-  storesEl.innerHTML = stores.map((s) => storeHtml(s, data.compare)).join('');
+  const answered = stores.filter((s) => s.status === 'ok' && s.items && s.items.length).length;
+  const shortNote = answered === 0
+    ? '<p class="fewstores">مفيش ولا متجر رجّع نتيجة دلوقتي، فمفيش مقارنة على الصفحة دي.</p>'
+    : answered === 1
+      ? '<p class="fewstores">متجر واحد بس رجّع نتيجة دلوقتي، فالمقارنة ناقصة: الأرخص هنا مش معناه الأرخص في السوق.</p>'
+      : '';
+  storesEl.innerHTML = shortNote + stores.map((s) => storeHtml(s, data.compare)).join('');
 }
 
 async function run(query) {
