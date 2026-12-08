@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://qarenly.fkdc60.workers.dev/"><img src="docs/desktop.png" alt="Qarenly on desktop" width="640"></a>
+  &nbsp;&nbsp;
+  <a href="https://qarenly.fkdc60.workers.dev/"><img src="docs/mobile.png" alt="Qarenly on mobile" width="188"></a>
+</p>
+
 <div align="center">
   <img src="assets/header.svg" alt="Qarenly — قارن-لي" width="100%">
 </div>
