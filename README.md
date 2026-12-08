@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://qarenly.fkdc60.workers.dev/"><img src="docs/desktop.png" alt="Qarenly on desktop" width="640"></a>
+  <a href="https://qarenly.fkdc60.workers.dev/"><img src="docs/desktop.jpg" alt="Qarenly on desktop" width="640"></a>
   &nbsp;&nbsp;
   <a href="https://qarenly.fkdc60.workers.dev/"><img src="docs/mobile.png" alt="Qarenly on mobile" width="188"></a>
 </p>
